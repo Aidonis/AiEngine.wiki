@@ -1,51 +1,40 @@
 #AiEngine BreakDown
 
 ##Initialize Framework
-**Initialize(int screen_Width, int screen_Height, const char* window_Title)**  
+**int Initialize(int screen_Width, int screen_Height, const char* window_Title)**  
 Call this function to initialize the Framework
 
-**FrameworkUpdate()**  
-//Returns false when the window has been closed
-//Use to keep game loop running
+**bool FrameworkUpdate()**  
+Call this function each frame to check that the framework is still running
 
-**ClearScreen()**  
-//Clears the screen and sets to a default grey
-//Use at the beginning of the game loop
+**void ClearScreen()**  
+Call this function to clear content that has been rendered on screen
 
 ##Sprite Work
-**CreateSprite(const char*)**  
-//Takes and XML doc that points to a sprite sheet
-//Returns uint to a sprite texture ID
+**unsigned int CreateSprite(const char* sprite_XML)**  
+Function to create a Sprite from XML and paired Sprite Sheet
 
-**SetSprite(uint, const char*)**  
-//Takes uint for Sprite ID and a given Sprite Name matching an XML "Name"
-//Sets the Texture ID to the new Sprite
+**void SetSprite(unsigned int sprite_ID, const char* sprite_Name)**  
+Function sets the sprite texture based on XML name
 
-**MoveSprite(uint, Vector2)**  
-//Takes uint for Sprite ID and a Vector2 "Position"
-//Sets the Sprites position to the given posiiton
+**void MoveSprite(unsigned int sprite_ID, float x_Pos, float y_Pos)**  
+Function sets the position of the given Sprite ID
 
-**MoveSprite(uint, Float, Float)**  
-//Takes uint for Sprite Id and an X, Y, float "Position"
-//Sets the Sprites position to the given position
+**void MoveSprite(unsigned int sprite_ID, vec2 xy_Position)**  
+Function sets the position of the given Sprite ID
 
-**DrawSprite(uint)**  
-//Takes uint for Sprite ID
-//Draws the Sprite at its current position
+**void DrawSprite(unsigned int)**  
+Function draws sprite at its current position
 
-**LerpSprite(uint, vector2, float)**  
-//Takes a Sprite ID, a new Vector2 position, and a float between 0-1
-//Sets the Sprites position to a percent between its current position and the given one
+**void LerpSprite(unsigned int sprite_ID, vec2 xy_Pos, float a_Percent)**  
+Function moves sprite to a position a percent between its current position and the given one
 
 ##Input Handling
-**IsKeyDown(int)**  
-//Takes int refering to GLFW Key Value
-//Returns true if key is down
+**bool IsKeyDown(int)**  
+Function returns true if the given key is pressed
 
-**GetMouseLocation(double, double)**
-//Takes two double value variables for X and Y
-//Returns the mouse position to the given variables
+**void GetMouseLocation(double& x_Pos, double& y_Pos)**  
+Function sets the mouse position to the given xy values
 
-**GetMouseButtonDown(int)**
-//Takes int refering to GLFW mouse button value
-//Returns true if mousebutton is down
+**bool GetMouseButtonDown(int mouse_Button)**  
+Function returns true if the given mouse button is down
